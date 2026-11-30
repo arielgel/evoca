@@ -150,6 +150,14 @@ dialog h2 { margin-bottom: 18px; font-size: 25px; line-height: 1.15; }
 .phone-result-state { margin: 10px 0 0; color: #40534b; font-size: 13px; font-weight: 650; }
 .phone-result-unavailable { margin: 16px 0; padding: 12px; border-radius: 12px; background: #f2f4f2; color: #52655b; font-size: 13px; line-height: 1.45; }
 .phone-result-clear { min-height: 44px; margin-top: 4px; padding: 0 10px; border: 0; border-radius: 10px; background: transparent; color: #46545f; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+.delete-confirm-dialog { width: min(100% - 32px, 420px); padding: 24px 22px 20px; }
+.delete-confirm-dialog .eyebrow { margin-bottom: 8px; }
+.delete-confirm-dialog h2 { margin: 0 0 10px; font-size: 24px; line-height: 1.2; }
+.delete-confirm-message { margin: 0; color: #52655b; font-size: 16px; line-height: 1.5; }
+.delete-confirm-dialog .dialog-actions { margin-top: 20px; }
+.delete-confirm-dialog .dialog-actions .button { min-height: 54px; padding: 0 16px; font-size: 15px; }
+.delete-confirm-dialog #confirm-delete-exercise { background: #a8443b; color: #fff; }
+.delete-confirm-dialog #confirm-delete-exercise:hover { background: #8f372f; }
 .detail-view-actions .button, .detail-edit-actions .button { min-height: 54px; padding: 0 14px; font-size: 15px; }
 .detail-view-actions .compact, .detail-edit-actions .compact { margin-right: 0; }
 .detail-view-actions #edit-exercise { flex: 1; }
