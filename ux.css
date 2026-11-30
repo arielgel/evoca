@@ -120,6 +120,13 @@ input[type="date"], select, textarea { min-height: 50px; border-color: #d3ddd7; 
 .file-button input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 .storage-status { margin: 15px 0 11px; color: #52655b; font-size: 13px; text-align: center; }
 .care-note { margin: 0; padding: 12px 14px; border-radius: 13px; background: #edf1ef; color: #46554e; font-size: 13px; line-height: 1.45; text-align: center; }
+.access-result-consent { padding-bottom: 5px; }
+.access-result-consent input:disabled { opacity: .45; }
+.access-result-warning { margin: -2px 0 12px 29px; color: #52655b; font-size: 12px; line-height: 1.45; }
+.history-access-result { display: inline-flex; align-items: center; gap: 5px; width: fit-content; margin-top: 6px; padding: 4px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; line-height: 1.25; }
+.history-access-result.worked { background: #e5f3eb; color: #205a3c; }
+.history-access-result.failed { background: #fff0ee; color: #963f38; }
+.history-access-result.unchecked { background: #eef1f3; color: #46545f; }
 
 dialog { padding: 22px 20px 18px; border-radius: 24px; }
 .dialog-grip { margin-bottom: 15px; }
@@ -130,13 +137,26 @@ dialog h2 { margin-bottom: 18px; font-size: 25px; line-height: 1.15; }
 .detail-close { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 4px; min-height: 48px; padding: 0 12px; font-size: 15px; }
 .detail-close span { font-size: 24px; line-height: 1; }
 .detail-notes-view { min-height: 58px; margin: 0; padding: 12px 14px; border: 1px solid #d3ddd7; border-radius: 12px; background: #fff; color: #1c2826; font-size: 15px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.phone-result-section { margin: 16px 0; padding: 14px; border: 1px solid #d3ddd7; border-radius: 15px; background: #f4f7f4; }
+.phone-result-section h3 { margin: 0 0 5px; color: #263c32; font-size: 16px; line-height: 1.3; }
+.phone-result-section > p:first-of-type { margin: 0 0 11px; color: #52655b; font-size: 13px; line-height: 1.4; }
+.phone-result-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.phone-result-option { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 54px; padding: 8px; border: 2px solid #cbd7cf; border-radius: 12px; background: #fff; color: #283a30; font-size: 14px; font-weight: 750; }
+.phone-result-option span { display: grid; place-items: center; width: 25px; height: 25px; border-radius: 50%; font-size: 18px; }
+.phone-result-option.worked span { background: #e1f1e7; color: #205a3c; }
+.phone-result-option.failed span { background: #ffebe8; color: #963f38; }
+.phone-result-option.worked[aria-pressed="true"] { border-color: #287448; background: #e8f3eb; }
+.phone-result-option.failed[aria-pressed="true"] { border-color: #a84940; background: #fff0ee; }
+.phone-result-state { margin: 10px 0 0; color: #40534b; font-size: 13px; font-weight: 650; }
+.phone-result-unavailable { margin: 16px 0; padding: 12px; border-radius: 12px; background: #f2f4f2; color: #52655b; font-size: 13px; line-height: 1.45; }
+.phone-result-clear { min-height: 44px; margin-top: 4px; padding: 0 10px; border: 0; border-radius: 10px; background: transparent; color: #46545f; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
 .detail-view-actions .button, .detail-edit-actions .button { min-height: 54px; padding: 0 14px; font-size: 15px; }
 .detail-view-actions .compact, .detail-edit-actions .compact { margin-right: 0; }
 .detail-view-actions #edit-exercise { flex: 1; }
 .detail-view-actions #delete-exercise { flex: 0 0 auto; }
 .detail-edit-actions #cancel-edit { flex: 1; }
 .detail-edit-actions #update-exercise { flex: 1.2; }
-#detail-close[hidden], #detail-notes[hidden], #detail-notes-view[hidden], #detail-view-actions[hidden], #detail-edit-actions[hidden] { display: none !important; }
+#detail-close[hidden], #detail-notes[hidden], #detail-notes-view[hidden], #detail-view-actions[hidden], #detail-edit-actions[hidden], #phone-result-section[hidden], #phone-result-unavailable[hidden], #clear-phone-result[hidden] { display: none !important; }
 .feedback-options { gap: 12px; }
 .feedback-button { min-height: 132px; gap: 11px; border-width: 2px; border-radius: 18px; }
 .feedback-button span { font-size: 42px; }
