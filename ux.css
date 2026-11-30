@@ -211,9 +211,9 @@ body.exercise-mode .icon-button { border-color: #3a4a42; background: #27362f; co
 .analysis-heading h2 { margin: 0; color: #1c2826; font-size: 23px; }
 .analysis-empty { display: grid; place-items: center; min-height: 76px; margin: 0; padding: 15px; border: 1px solid #dce4df; border-radius: 16px; background: #fff; color: #40534b; font-size: 16px; line-height: 1.45; text-align: center; }
 .analysis-points { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 13px; }
-.analysis-point-card, .route-results-card, .heatmap-card { margin: 0 0 12px; padding: 16px; border: 1px solid #dce4df; border-radius: 17px; background: #fff; }
+.analysis-point-card, .most-route-card, .heatmap-card { margin: 0 0 12px; padding: 16px; border: 1px solid #dce4df; border-radius: 17px; background: #fff; }
 .analysis-point-card { min-height: 190px; }
-.analysis-point-card h3, .route-results-card h3, .heatmap-card h3 { margin: 0 0 12px; color: #263c32; font-size: 17px; line-height: 1.3; }
+.analysis-point-card h3, .most-route-card h3, .heatmap-card h3 { margin: 0 0 12px; color: #263c32; font-size: 17px; line-height: 1.3; }
 .analysis-point-value { display: flex; min-height: 144px; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
 .common-node-map { display: grid; grid-template-columns: repeat(3, 30px); grid-template-rows: repeat(3, 30px); gap: 5px; justify-content: center; }
 .common-node-cell { display: grid; place-items: center; border: 1px solid #cbd9d0; border-radius: 50%; background: #eef3f0; color: #34453d; font-size: 17px; font-weight: 750; line-height: 1; }
@@ -221,8 +221,19 @@ body.exercise-mode .icon-button { border-color: #3a4a42; background: #27362f; co
 .large-point { display: grid; flex: 0 0 58px; place-items: center; width: 58px; height: 58px; border: 3px solid #24583f; border-radius: 50%; background: #2d6a4f; color: #fff; font-size: 26px; font-weight: 800; }
 .point-count { color: #40534b; font-size: 15px; font-weight: 700; line-height: 1.35; }
 .tied-points { color: #24583f; font-size: 21px; font-weight: 800; line-height: 1.2; }
-.route-results-card h3, .heatmap-card h3 { font-size: 19px; }
-.route-results-list { display: flex; flex-direction: column; gap: 10px; }
+.most-route-card h3, .heatmap-card h3 { font-size: 19px; }
+.most-route-content { display: flex; flex-direction: column; gap: 10px; }
+.most-route-row { display: grid; grid-template-columns: 120px minmax(0, 1fr); align-items: center; gap: 14px; padding: 12px; border-radius: 15px; background: #f1f8f4; }
+.most-route-row svg { display: block; width: 120px; height: 120px; overflow: visible; }
+.most-route-row svg .route-grid-dot { fill: #dce4df; stroke: #9aa9a0; stroke-width: 1.5; }
+.most-route-row svg polyline { fill: none; stroke: #2d6a4f; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.most-route-row svg circle:not(.route-grid-dot) { fill: #2d6a4f; stroke: #fff; stroke-width: 2.5; }
+.most-route-row svg circle.route-start { fill: #b1f0ce; stroke: #24583f; stroke-width: 3.5; }
+.most-route-row svg text { fill: #fff; font: 800 11px system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; }
+.most-route-row svg circle.route-start + text { fill: #153c2a; }
+.most-route-info { min-width: 0; }
+.most-route-count { display: inline-block; margin-top: 6px; padding: 7px 12px; border-radius: 99px; background: #24583f; color: #fff; font-size: 16px; }
+.most-route-empty, .most-route-note { margin: 0; color: #40534b; font-size: 16px; line-height: 1.4; }
 .route-result-row { display: grid; grid-template-columns: 96px minmax(0, 1fr); min-height: 116px; align-items: center; gap: 12px; padding: 10px; border: 1px solid #dce4df; border-radius: 15px; background: #fbfcfb; }
 .route-result-row.route-failed-only { border-color: #e5c8c4; background: #fff8f7; }
 .route-result-row.route-worked-only { border-color: #c8ded0; background: #f6fbf7; }
@@ -260,8 +271,8 @@ body.exercise-mode .icon-button { border-color: #3a4a42; background: #27362f; co
   .companion-action { min-height: 98px; font-size: 13px; }
   .stats-grid span { font-size: 13px; }
   .bar-label { font-size: 12px; }
-  .route-result-row { grid-template-columns: 82px minmax(0, 1fr); gap: 9px; padding: 8px; }
-  .route-result-row svg { width: 82px; height: 82px; }
+  .most-route-row { grid-template-columns: 98px minmax(0, 1fr); gap: 9px; padding: 8px; }
+  .most-route-row svg { width: 98px; height: 98px; }
   .route-node-number { min-width: 29px; height: 29px; font-size: 15px; }
   .route-result-status { font-size: 13px; }
   .heat-cell strong { font-size: 23px; }
