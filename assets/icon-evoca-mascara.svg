@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" role="img" aria-labelledby="title desc">
+  <title id="title">Evoca</title>
+  <desc id="desc">Símbolo de tres puntos conectados, optimizado para recorte circular.</desc>
+  <path d="m43 126 51-52 55 52" fill="none" stroke="#3E745D" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="43" cy="126" r="20" fill="#3E745D"/>
+  <circle cx="94" cy="74" r="20" fill="#3E745D"/>
+  <circle cx="149" cy="126" r="20" fill="#A6CFB0"/>
+  <circle cx="43" cy="126" r="6" fill="#FFFFFF"/>
+</svg>

@@ -6,9 +6,9 @@
 2. Intentar iniciar sesión sin consentimiento: debe dirigir al panel y no registrar sesión.
 3. Aceptar consentimiento e iniciar; trazar con arrastre, seleccionar puntos individuales, limpiar y finalizar.
 4. Con «Guardar recorridos» apagado, comprobar que el trazo desaparece y no se incluye en IndexedDB ni en la copia JSON.
-5. Activar «Guardar recorridos», registrar un ejercicio, abrirlo desde Historial y confirmar que el recorrido se muestra. Exportar e importar la copia; confirmar que el recorrido se conserva solo con la opción activada. Desactivar la opción y comprobar que se borran las secuencias ya guardadas.
+5. Activar «Guardar recorridos», registrar un ejercicio, abrirlo desde Historial y confirmar que el punto inicial se marca con 1 y los demás puntos indican el orden. Exportar e importar la copia; confirmar que el recorrido se conserva solo con la opción activada. Desactivar la opción y comprobar que se borran las secuencias ya guardadas.
 6. Guardar un ejercicio con cada opción de feedback, y sin respuesta; cerrar y reabrir; confirmar persistencia.
-7. Filtrar por fechas y sesión; abrir detalle; editar nota; borrar un registro.
+7. Filtrar por fechas y sesión; abrir detalle y leerlo sin modificar datos; cerrar; volver a abrir, entrar en «Editar observaciones», cancelar y comprobar que no se guardó el borrador; editar, guardar y confirmar; borrar un registro.
 8. Finalizar sesión con nota y comprobar indicadores/gráficos.
 9. Exportar; limpiar datos; importar el archivo; confirmar reconstrucción sin duplicación por IDs.
 10. Importar JSON inválido o con secuencia de índices fuera de rango; se debe rechazar.

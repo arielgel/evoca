@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" role="img" aria-labelledby="title desc">
+  <title id="title">Evoca</title>
+  <desc id="desc">Ícono verde con tres puntos conectados en un camino.</desc>
+  <rect width="192" height="192" rx="48" fill="#3E745D"/>
+  <path d="m43 126 51-52 55 52" fill="none" stroke="#EAF4ED" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="43" cy="126" r="20" fill="#EAF4ED"/>
+  <circle cx="94" cy="74" r="20" fill="#EAF4ED"/>
+  <circle cx="149" cy="126" r="20" fill="#A6CFB0"/>
+  <circle cx="43" cy="126" r="6" fill="#3E745D"/>
+</svg>

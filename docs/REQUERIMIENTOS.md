@@ -10,6 +10,8 @@ Evoca es una actividad de acompañamiento local que imita únicamente la disposi
 |---|---|---|
 | RF01 | Dibujar con deslizamiento, seleccionar puntos, limpiar y finalizar sin feedback de acierto/error | Implementado; selección individual y Pointer Events |
 | RF02 | Registrar ejercicio/sesión, fecha, duración, modalidad, feedback opcional y notas; guardar recorrido solo con consentimiento separado | Implementado |
+| RF09 | Marcar manualmente si un recorrido guardado abrió el teléfono o falló, y mostrarlo en el historial con permiso separado | Implementado |
+| RF10 | Resumir recorridos repetidos, puntos frecuentes y resultados informados con gráficos accesibles y datos locales | Implementado |
 | RF03 | Iniciar/finalizar sesiones, ver sesiones anteriores y notas | Parcial: sesión, conteos y nota de cierre; lista de sesiones independiente pendiente |
 | RF04 | Historial cronológico, filtros, detalle, edición y borrado | Implementado para ejercicios; filtro por fecha/sesión |
 | RF05 | Indicadores y cuatro visualizaciones descriptivas | Indicadores y visualizaciones DOM; se prioriza independencia sin Chart.js externo |
@@ -19,11 +21,11 @@ Evoca es una actividad de acompañamiento local que imita únicamente la disposi
 
 ## Feedback del ejercicio
 
-Al finalizar, se puede registrar con un toque «Me resultó» (👍), «Me costó» (👎) o «Sin respuesta». El feedback es subjetivo y descriptivo; no indica si un recorrido coincide con la credencial.
+Al finalizar, se puede registrar con un toque «Me resultó» (👍), «Me costó» (👎) o «Sin respuesta». El feedback es subjetivo y descriptivo; no indica si un recorrido coincide con la credencial. Es independiente del resultado manual de prueba del teléfono («Funcionó» o «No funcionó»).
 
 ## Privacidad
 
-No enviar información al exterior. Por defecto no se guarda el recorrido. Si el acompañante habilita «Guardar recorridos», se guarda la secuencia de puntos para verla en el historial, con aviso de que podría representar un patrón de acceso y opción para borrar esas secuencias retirando el consentimiento. Las observaciones son texto libre; la interfaz aconseja no escribir credenciales ni información clínica sensible. La exportación produce una copia que puede incluir recorridos y que el usuario podría compartir fuera de la aplicación.
+No enviar información al exterior. Por defecto no se guarda el recorrido. Si el acompañante habilita «Guardar recorridos», se guarda la secuencia de puntos para verla en el historial, con aviso de que podría representar un patrón de acceso. Un permiso separado permite guardar el resultado manual de las pruebas y asociarlo a la secuencia. Al retirar el permiso de recorridos se borran secuencias y resultados; al retirar solo el permiso de resultados se borran los resultados. Las observaciones son texto libre; la interfaz aconseja no escribir credenciales ni información clínica sensible. La exportación produce una copia que puede incluir recorridos y resultados y que el usuario podría compartir fuera de la aplicación.
 
 ## Inconsistencias/resoluciones
 

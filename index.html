@@ -6,14 +6,14 @@
   <meta name="theme-color" content="#f4f6f3">
   <meta name="description" content="Evoca, una experiencia local para acompañar ejercicios de evocación de memoria.">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icon-evoca.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="ux.css">
   <title>Evoca — Evocación de memoria</title>
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#inicio" aria-label="Evoca, inicio"><span class="brand-mark">e</span><span>evoca</span></a>
+    <a class="brand" href="#inicio" aria-label="Evoca, inicio"><img src="assets/logo-evoca.svg" alt="" width="154" height="40"></a>
     <button class="companion-shortcut" id="companion-shortcut" data-go="acompanante"><span aria-hidden="true">⚙</span><span>Acompañante</span></button>
   </header>
 
@@ -62,32 +62,36 @@
             <article class="analysis-point-card"><h3>Inicio más común</h3><div id="common-start" class="analysis-point-value"></div></article>
             <article class="analysis-point-card"><h3>Final más común</h3><div id="common-end" class="analysis-point-value"></div></article>
           </div>
-          <section class="most-route-card" aria-labelledby="most-route-title"><h3 id="most-route-title">Camino más repetido</h3><div id="most-route-content" class="most-route-content"></div></section>
+          <section class="most-route-card" aria-labelledby="most-route-title"><h3 id="most-route-title">Camino más repetido</h3><p id="pattern-progress" class="chart-caption pattern-progress"></p><div id="most-route-content" class="most-route-content"></div></section>
           <section class="heatmap-card" aria-labelledby="heatmap-title"><h3 id="heatmap-title">Puntos más usados</h3><p class="heatmap-caption">Veces que aparece cada punto</p><div id="pattern-heatmap" class="pattern-heatmap" role="group" aria-label="Frecuencia de uso de cada punto"></div><div class="heatmap-legend" aria-hidden="true"><span>Menos</span><span class="heatmap-legend-scale"></span><span>Más</span></div></section>
         </div>
       </section>
-      <article class="chart-card"><h2>Ejercicios por día</h2><div class="bar-chart" id="daily-chart"></div></article>
-      <article class="chart-card"><h2>Ejercicios por sesión</h2><div class="bar-chart" id="session-chart"></div></article>
+      <article class="chart-card"><h2>Ejercicios por día</h2><p id="daily-chart-note" class="chart-caption chart-progress"></p><div class="bar-chart" id="daily-chart"></div></article>
+      <article class="chart-card"><h2>Ejercicios por sesión</h2><p id="session-chart-note" class="chart-caption chart-progress"></p><div class="bar-chart" id="session-chart"></div></article>
       <article class="chart-card"><h2>¿Cómo resultaron?</h2><div class="feedback-summary" id="feedback-summary"></div></article>
       <p class="chart-footnote">Solo muestra los registros de este teléfono.</p>
     </section>
 
     <section class="view companion-view" id="acompanante" aria-labelledby="companion-title">
       <div class="page-heading"><p class="eyebrow">Evoca</p><h1 id="companion-title">Acompañante</h1></div>
-      <label class="consent-row"><input id="consent-check" type="checkbox"><span>Guardar datos en este teléfono</span></label>
-      <label class="consent-row pattern-consent"><input id="pattern-consent" type="checkbox"><span>Guardar recorridos</span></label>
-      <p class="pattern-warning">Un recorrido podría ser un patrón de acceso. Se guarda solo en este teléfono.</p>
-      <label class="consent-row access-result-consent"><input id="access-result-consent" type="checkbox" disabled><span>Guardar si abrió el teléfono</span></label>
-      <p class="access-result-warning">Activá «Guardar recorridos» para habilitarlo. Todo queda solo en este teléfono.</p>
+      <section class="companion-settings" aria-labelledby="save-settings-title">
+        <h2 id="save-settings-title">Qué guardar</h2>
+        <label class="consent-row"><input id="consent-check" type="checkbox"><span><strong>Guardar actividad</strong><small>Necesario para iniciar y guardar sesiones y ejercicios en este teléfono.</small></span></label>
+        <div class="optional-data-group">
+          <p class="settings-group-label">Opcional · para revisar los patrones</p>
+          <label class="consent-row pattern-consent"><input id="pattern-consent" type="checkbox"><span><strong>Guardar el recorrido</strong><small>Guarda los puntos en orden. Podría ser un patrón de acceso.</small></span></label>
+          <label class="consent-row access-result-consent"><input id="access-result-consent" type="checkbox" disabled><span><strong>Guardar el resultado</strong><small>Si el patrón abrió o no el teléfono.</small></span></label>
+        </div>
+        <p class="storage-status" id="storage-status">🔒 Todo queda en este teléfono. No guardamos la clave.</p>
+      </section>
       <p class="return-start-help" id="return-start-help" hidden>Marcá la casilla para continuar.</p>
       <button class="button primary full return-start" id="return-start" hidden disabled>Volver e iniciar actividad</button>
-      <div class="companion-actions">
+      <details class="data-tools"><summary>Copias y otras acciones</summary><div class="companion-actions">
         <button class="button companion-action" id="export-data"><span aria-hidden="true">📤</span><span>Guardar una copia</span></button>
         <label class="button companion-action file-button"><span aria-hidden="true">📥</span><span>Abrir una copia</span><input type="file" id="import-data" accept="application/json,.json"></label>
-        <button class="button companion-action" id="outcome-button"><span aria-hidden="true">🔑</span><span>Recuperó el acceso</span></button>
-        <button class="button companion-action danger" id="delete-data"><span aria-hidden="true">🗑️</span><span>Borrar los datos</span></button>
-      </div>
-      <p class="storage-status" id="storage-status">🔒 Solo en este teléfono</p>
+        <button class="button companion-action" id="outcome-button"><span aria-hidden="true">🔑</span><span>Registrar que recuperó el acceso</span></button>
+        <button class="button companion-action danger" id="delete-data"><span aria-hidden="true">🗑️</span><span>Borrar todos los datos</span></button>
+      </div></details>
       <p class="care-note">Evoca acompaña. No reemplaza al equipo de salud.</p>
     </section>
   </main>

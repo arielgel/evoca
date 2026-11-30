@@ -13,10 +13,10 @@ Barra inferior de tres destinos: Inicio, Historial y Actividad. El acceso de Aco
 1. Inicio: estado de sesión, resumen y acceso al ejercicio.
 2. Ejercicio: guía breve, tablero 3×3, limpiar y terminar.
 3. Historial: filtros de fecha/sesión y detalle editable.
-4. Actividad: indicadores y cuatro gráficos descriptivos.
-5. Acompañante: consentimiento para registros, consentimiento separado para guardar recorridos con aviso de privacidad, herramientas de datos y contexto de uso.
+4. Actividad: indicadores y gráficos descriptivos con valores y rótulos ampliados. Los gráficos por día y por sesión aparecen desde 5 ejercicios y señalan cuántos faltan antes de alcanzar ese mínimo. Si está habilitado el permiso «Guardar el recorrido», el resumen de inicios, finales, repeticiones y puntos aparece desde 10 pruebas con recorrido guardado. No agrega diagnóstico ni predicciones; cuando el permiso para guardar resultados está apagado, distingue «Sin resultado guardado» de «Sin probar».
+5. Acompañante: permisos agrupados en «Qué guardar», con explicaciones breves de cada dato, la privacidad en el teléfono y las acciones de copias y borrado detrás de «Copias y otras acciones».
 
-En el detalle del historial se muestra el recorrido solo si se guardó con el consentimiento separado; de lo contrario, se indica «No se guardó el recorrido».
+En el detalle del historial se muestra el recorrido solo si se guardó con el consentimiento separado; el primer punto lleva el número 1 y se resalta como inicio, y los siguientes números indican el orden. Si no se guardó, se indica «No se guardó el recorrido». Con consentimiento adicional, el acompañante marca si el recorrido abrió el teléfono de Jorge o si falló. El resultado se guarda al tocar, aparece con texto e ícono en la lista y se puede quitar. No se infiere ni se comprueba automáticamente. El detalle abre en modo de lectura, con «Cerrar», «Editar observaciones» y «Eliminar ejercicio» como acciones separadas. La edición ofrece «Cancelar» y «Guardar cambios». El borrado de un ejercicio usa un diálogo propio que explica que se quitará del historial local y no se puede deshacer.
 
 ## Accesibilidad y siguientes ajustes
 
