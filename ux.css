@@ -124,6 +124,19 @@ input[type="date"], select, textarea { min-height: 50px; border-color: #d3ddd7; 
 dialog { padding: 22px 20px 18px; border-radius: 24px; }
 .dialog-grip { margin-bottom: 15px; }
 dialog h2 { margin-bottom: 18px; font-size: 25px; line-height: 1.15; }
+.detail-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.detail-title-row .eyebrow { margin-bottom: 6px; }
+.detail-title-row h2 { margin-bottom: 10px; }
+.detail-close { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 4px; min-height: 48px; padding: 0 12px; font-size: 15px; }
+.detail-close span { font-size: 24px; line-height: 1; }
+.detail-notes-view { min-height: 58px; margin: 0; padding: 12px 14px; border: 1px solid #d3ddd7; border-radius: 12px; background: #fff; color: #1c2826; font-size: 15px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.detail-view-actions .button, .detail-edit-actions .button { min-height: 54px; padding: 0 14px; font-size: 15px; }
+.detail-view-actions .compact, .detail-edit-actions .compact { margin-right: 0; }
+.detail-view-actions #edit-exercise { flex: 1; }
+.detail-view-actions #delete-exercise { flex: 0 0 auto; }
+.detail-edit-actions #cancel-edit { flex: 1; }
+.detail-edit-actions #update-exercise { flex: 1.2; }
+#detail-close[hidden], #detail-notes[hidden], #detail-notes-view[hidden], #detail-view-actions[hidden], #detail-edit-actions[hidden] { display: none !important; }
 .feedback-options { gap: 12px; }
 .feedback-button { min-height: 132px; gap: 11px; border-width: 2px; border-radius: 18px; }
 .feedback-button span { font-size: 42px; }
