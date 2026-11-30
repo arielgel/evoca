@@ -83,9 +83,10 @@ input[type="date"], select, textarea { min-height: 50px; border-color: #d3ddd7; 
 .chart-card h2 { margin-bottom: 15px; font-size: 18px; }
 .chart-caption, .chart-footnote { font-size: 13px; }
 .bar-chart { height: 112px; gap: 12px; }
-.bar-value { color: #34453d; font-size: 12px; }
-.bar-fill { width: min(30px, 75%); background: #52b788; }
-.bar-label { color: #52655b; font-size: 11px; }
+.bar-chart { height: 154px; gap: 7px; }
+.bar-value { color: #34453d; font-size: 16px; font-weight: 700; }
+.bar-fill { width: min(34px, 78%); background: #52b788; }
+.bar-label { color: #52655b; font-size: 13px; }
 .feedback-summary { flex-direction: column; gap: 8px; }
 .feedback-stat { min-height: 52px; padding: 10px 13px; border: 1px solid #e2e9e4; border-radius: 13px; background: #f8faf8; font-size: 14px; }
 .feedback-stat span { font-size: 24px; }
@@ -204,11 +205,64 @@ body.exercise-mode .simulator-shell { min-height: 0; flex: 1; }
 body.exercise-mode .sim-header h1 { color: #fff; }
 body.exercise-mode .icon-button { border-color: #3a4a42; background: #27362f; color: #fff; }
 
+.pattern-analysis { margin: 20px 0 16px; }
+.analysis-heading { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; }
+.analysis-heading > span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #e5f0e8; color: #24583f; font-size: 21px; }
+.analysis-heading h2 { margin: 0; color: #1c2826; font-size: 23px; }
+.analysis-empty { display: grid; place-items: center; min-height: 76px; margin: 0; padding: 15px; border: 1px solid #dce4df; border-radius: 16px; background: #fff; color: #40534b; font-size: 16px; line-height: 1.45; text-align: center; }
+.analysis-points { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 13px; }
+.analysis-point-card, .route-results-card, .heatmap-card { margin: 0 0 12px; padding: 16px; border: 1px solid #dce4df; border-radius: 17px; background: #fff; }
+.analysis-point-card { min-height: 135px; }
+.analysis-point-card h3, .route-results-card h3, .heatmap-card h3 { margin: 0 0 12px; color: #263c32; font-size: 17px; line-height: 1.3; }
+.analysis-point-value { display: flex; min-height: 70px; align-items: center; gap: 10px; }
+.large-point { display: grid; flex: 0 0 58px; place-items: center; width: 58px; height: 58px; border: 3px solid #24583f; border-radius: 50%; background: #2d6a4f; color: #fff; font-size: 26px; font-weight: 800; }
+.point-count { color: #40534b; font-size: 15px; font-weight: 700; line-height: 1.35; }
+.tied-points { color: #24583f; font-size: 21px; font-weight: 800; line-height: 1.2; }
+.route-results-card h3, .heatmap-card h3 { font-size: 19px; }
+.route-results-list { display: flex; flex-direction: column; gap: 10px; }
+.route-result-row { display: grid; grid-template-columns: 96px minmax(0, 1fr); min-height: 116px; align-items: center; gap: 12px; padding: 10px; border: 1px solid #dce4df; border-radius: 15px; background: #fbfcfb; }
+.route-result-row.route-failed-only { border-color: #e5c8c4; background: #fff8f7; }
+.route-result-row.route-worked-only { border-color: #c8ded0; background: #f6fbf7; }
+.route-result-row svg { display: block; width: 96px; height: 96px; overflow: visible; }
+.route-result-row svg polyline { fill: none; stroke: #2d6a4f; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.route-result-row svg circle { fill: #2d6a4f; stroke: #fff; stroke-width: 2.5; }
+.route-result-row svg circle.route-start { fill: #b1f0ce; stroke: #24583f; stroke-width: 3.5; }
+.route-result-row svg text { fill: #fff; font: 800 11px system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; }
+.route-result-row svg circle.route-start + text { fill: #153c2a; }
+.route-result-info { min-width: 0; }
+.route-sequence { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 0 0 6px; color: #1c2826; }
+.route-node-number { display: grid; place-items: center; min-width: 31px; height: 31px; padding: 0 4px; border: 1px solid #cbd9d0; border-radius: 50%; background: #fff; color: #24583f; font-size: 16px; font-weight: 800; }
+.route-arrow { color: #52655b; font-size: 16px; font-weight: 700; }
+.route-repeat-count { display: block; color: #40534b; font-size: 15px; font-weight: 700; }
+.route-result-status { margin: 5px 0 0; color: #46554e; font-size: 14px; font-weight: 750; line-height: 1.35; }
+.route-failed-only .route-result-status { color: #853b34; }
+.route-worked-only .route-result-status { color: #205a3c; }
+.heatmap-caption { margin: -5px 0 12px; color: #52655b; font-size: 14px; }
+.pattern-heatmap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: min(100%, 390px); margin: 0 auto; }
+.heat-cell { display: flex; aspect-ratio: 1; flex-direction: column; align-items: center; justify-content: center; gap: 5px; border: 2px solid #fff; border-radius: 50%; color: #1c2826; }
+.heat-cell strong { font-size: 25px; line-height: 1; }
+.heat-cell span { font-size: 17px; font-weight: 700; }
+.heat-0 { background: #eff3f0; }
+.heat-1 { background: #e2eee5; }
+.heat-2 { background: #c4dfcc; }
+.heat-3 { background: #81b692; }
+.heat-4 { background: #2d6a4f; color: #fff; }
+.heatmap-legend { display: flex; align-items: center; justify-content: center; gap: 9px; margin-top: 13px; color: #52655b; font-size: 13px; }
+.heatmap-legend-scale { width: min(45%, 150px); height: 12px; border-radius: 99px; background: linear-gradient(90deg,#eff3f0,#c4dfcc,#81b692,#2d6a4f); }
+#pattern-analysis-data[hidden], .analysis-empty[hidden] { display: none !important; }
+
 @media (max-width: 390px) {
   main { padding-right: 18px; padding-left: 18px; }
   .welcome h1, .page-heading h1 { font-size: 32px; }
   .companion-action { min-height: 98px; font-size: 13px; }
   .stats-grid span { font-size: 13px; }
+  .bar-label { font-size: 12px; }
+  .route-result-row { grid-template-columns: 82px minmax(0, 1fr); gap: 9px; padding: 8px; }
+  .route-result-row svg { width: 82px; height: 82px; }
+  .route-node-number { min-width: 29px; height: 29px; font-size: 15px; }
+  .route-result-status { font-size: 13px; }
+  .heat-cell strong { font-size: 23px; }
+  .heat-cell span { font-size: 16px; }
 }
 
 @media (min-width: 700px) {

@@ -54,6 +54,18 @@
       <div class="stats-grid">
         <article><span>Total de ejercicios</span><strong id="stat-exercises">0</strong></article><article><span>Sesiones</span><strong id="stat-sessions">0</strong></article><article><span>Días de práctica</span><strong id="stat-days">0</strong></article><article><span>Duración promedio de sesión</span><strong id="stat-duration">00:00</strong></article><article><span>Promedio de ejercicios por sesión</span><strong id="stat-per-session">0</strong></article>
       </div>
+      <section class="pattern-analysis" id="pattern-analysis" aria-labelledby="pattern-analysis-title">
+        <div class="analysis-heading"><span aria-hidden="true">◉</span><h2 id="pattern-analysis-title">Recorridos</h2></div>
+        <p class="analysis-empty" id="pattern-analysis-empty" hidden></p>
+        <div id="pattern-analysis-data" hidden>
+          <div class="analysis-points">
+            <article class="analysis-point-card"><h3>Inicio más común</h3><div id="common-start" class="analysis-point-value"></div></article>
+            <article class="analysis-point-card"><h3>Final más común</h3><div id="common-end" class="analysis-point-value"></div></article>
+          </div>
+          <section class="route-results-card" aria-labelledby="route-results-title"><h3 id="route-results-title">Recorridos anteriores</h3><div id="route-results-list" class="route-results-list"></div></section>
+          <section class="heatmap-card" aria-labelledby="heatmap-title"><h3 id="heatmap-title">Puntos más usados</h3><p class="heatmap-caption">Veces que aparece cada punto</p><div id="pattern-heatmap" class="pattern-heatmap" role="group" aria-label="Frecuencia de uso de cada punto"></div><div class="heatmap-legend" aria-hidden="true"><span>Menos</span><span class="heatmap-legend-scale"></span><span>Más</span></div></section>
+        </div>
+      </section>
       <article class="chart-card"><h2>Ejercicios por día</h2><div class="bar-chart" id="daily-chart"></div></article>
       <article class="chart-card"><h2>Ejercicios por sesión</h2><div class="bar-chart" id="session-chart"></div></article>
       <article class="chart-card"><h2>¿Cómo resultaron?</h2><div class="feedback-summary" id="feedback-summary"></div></article>
