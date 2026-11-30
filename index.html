@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f6f3">
+  <meta name="description" content="Evoca, una experiencia local para acompañar ejercicios de evocación de memoria.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="ux.css">
+  <title>Evoca — Evocación de memoria</title>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="Evoca, inicio"><span class="brand-mark">e</span><span>evoca</span></a>
+    <button class="companion-shortcut" id="companion-shortcut" data-go="acompanante"><span aria-hidden="true">⚙</span><span>Acompañante</span></button>
+  </header>
+
+  <main id="app">
+    <section class="view active" id="inicio" aria-labelledby="home-title">
+      <div class="welcome"><p class="eyebrow">Evoca</p><h1 id="home-title">Hola, Jorge</h1></div>
+      <div class="session-card" id="session-card" hidden>
+        <div class="session-top"><span class="status-dot" id="session-dot"></span><span id="session-label">Listos para empezar</span></div>
+        <button class="button session-action" id="session-toggle" hidden>Terminar sesión</button>
+      </div>
+      <button class="button dark-launch" id="exercise-launch"><span class="launch-icon" aria-hidden="true">▶</span><span><strong>Iniciar actividad</strong></span><span class="arrow" aria-hidden="true">›</span></button>
+      <div class="summary-grid">
+        <article class="summary-card"><span class="summary-icon" aria-hidden="true">☝</span><strong id="home-exercises">0</strong><span>ejercicios</span></article>
+        <article class="summary-card"><span class="summary-icon" aria-hidden="true">◷</span><strong id="home-sessions">0</strong><span>sesiones</span></article>
+      </div>
+      <div class="privacy-note"><span aria-hidden="true">🔒</span><p>Los datos quedan en este teléfono.</p></div>
+    </section>
+
+    <section class="view" id="simulador" aria-labelledby="sim-title">
+      <div class="sim-header"><button class="icon-button" data-go="inicio" aria-label="Volver al inicio">‹</button><h1 id="sim-title">Ejercicio</h1></div>
+      <div class="simulator-shell">
+        <div class="pattern-board" id="pattern-board" role="application" aria-label="Tablero táctil de nueve puntos">
+          <svg class="pattern-svg" viewBox="0 0 300 300" aria-hidden="true"><polyline id="pattern-line" points=""></polyline></svg>
+          <div class="dot-grid" id="dot-grid"></div>
+        </div>
+        <div class="sim-actions"><button class="button quiet" id="clear-pattern"><span aria-hidden="true">↻</span> Limpiar</button><button class="button light" id="finish-pattern"><span aria-hidden="true">✓</span> Terminar</button></div>
+      </div>
+    </section>
+
+    <section class="view" id="historial" aria-labelledby="history-title">
+      <div class="page-heading"><p class="eyebrow">Evoca</p><h1 id="history-title">Historial</h1></div>
+      <details class="filter-details"><summary>Filtrar</summary><div class="filters"><label>Desde<input type="date" id="filter-from"></label><label>Hasta<input type="date" id="filter-to"></label><label>Sesión<select id="filter-session"><option value="">Todas</option></select></label></div></details>
+      <div id="history-list" class="history-list"></div>
+    </section>
+
+    <section class="view" id="estadisticas" aria-labelledby="stats-title">
+      <div class="page-heading"><p class="eyebrow">Evoca</p><h1 id="stats-title">Actividad</h1></div>
+      <div class="stats-grid">
+        <article><span>Total de ejercicios</span><strong id="stat-exercises">0</strong></article><article><span>Sesiones</span><strong id="stat-sessions">0</strong></article><article><span>Días de práctica</span><strong id="stat-days">0</strong></article><article><span>Duración promedio de sesión</span><strong id="stat-duration">00:00</strong></article><article><span>Promedio de ejercicios por sesión</span><strong id="stat-per-session">0</strong></article>
+      </div>
+      <article class="chart-card"><h2>Ejercicios por día</h2><div class="bar-chart" id="daily-chart"></div></article>
+      <article class="chart-card"><h2>Ejercicios por sesión</h2><div class="bar-chart" id="session-chart"></div></article>
+      <article class="chart-card"><h2>¿Cómo resultaron?</h2><div class="feedback-summary" id="feedback-summary"></div></article>
+      <p class="chart-footnote">Solo muestra los registros de este teléfono.</p>
+    </section>
+
+    <section class="view companion-view" id="acompanante" aria-labelledby="companion-title">
+      <div class="page-heading"><p class="eyebrow">Evoca</p><h1 id="companion-title">Acompañante</h1></div>
+      <label class="consent-row"><input id="consent-check" type="checkbox"><span>Guardar datos en este teléfono</span></label>
+      <label class="consent-row pattern-consent"><input id="pattern-consent" type="checkbox"><span>Guardar recorridos</span></label>
+      <p class="pattern-warning">Un recorrido podría ser un patrón de acceso. Se guarda solo en este teléfono.</p>
+      <p class="return-start-help" id="return-start-help" hidden>Marcá la casilla para continuar.</p>
+      <button class="button primary full return-start" id="return-start" hidden disabled>Volver e iniciar actividad</button>
+      <div class="companion-actions">
+        <button class="button companion-action" id="export-data"><span aria-hidden="true">📤</span><span>Guardar una copia</span></button>
+        <label class="button companion-action file-button"><span aria-hidden="true">📥</span><span>Abrir una copia</span><input type="file" id="import-data" accept="application/json,.json"></label>
+        <button class="button companion-action" id="outcome-button"><span aria-hidden="true">🔑</span><span>Recuperó el acceso</span></button>
+        <button class="button companion-action danger" id="delete-data"><span aria-hidden="true">🗑️</span><span>Borrar los datos</span></button>
+      </div>
+      <p class="storage-status" id="storage-status">🔒 Solo en este teléfono</p>
+      <p class="care-note">Evoca acompaña. No reemplaza al equipo de salud.</p>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Navegación principal">
+    <button class="nav-item selected" data-go="inicio"><span aria-hidden="true">⌂</span><small>Inicio</small></button><button class="nav-item" data-go="historial"><span aria-hidden="true">▤</span><small>Historial</small></button><button class="nav-item" data-go="estadisticas"><span aria-hidden="true">▥</span><small>Actividad</small></button>
+  </nav>
+
+  <dialog id="exercise-dialog"><form method="dialog" id="exercise-form"><div class="dialog-grip"></div><h2>¿Cómo resultó?</h2><div class="feedback-options" role="group" aria-label="Respuesta opcional"><button type="button" class="feedback-button" data-feedback="positive" aria-pressed="false"><span aria-hidden="true">👍</span><strong>Me resultó</strong></button><button type="button" class="feedback-button" data-feedback="negative" aria-pressed="false"><span aria-hidden="true">👎</span><strong>Me costó</strong></button></div><input type="hidden" id="exercise-feedback" value=""><button type="button" class="no-feedback" id="no-feedback" aria-pressed="false">Sin respuesta</button><details class="note-details"><summary>Nota para acompañante</summary><textarea id="exercise-notes" rows="2" maxlength="500" placeholder="Opcional"></textarea></details><div class="dialog-actions"><button class="button primary" id="save-exercise" value="save">Guardar</button></div></form></dialog>
+  <dialog id="note-dialog"><form method="dialog" id="note-form"><div class="dialog-grip"></div><h2>Terminar sesión</h2><details class="note-details"><summary>Agregar nota</summary><textarea id="session-notes" rows="3" maxlength="1000" placeholder="Opcional"></textarea></details><div class="dialog-actions"><button class="button secondary" value="skip">Volver</button><button class="button primary" id="save-session" value="save">Terminar</button></div></form></dialog>
+  <dialog id="detail-dialog"><form method="dialog" id="detail-form"><div class="dialog-grip"></div><p class="eyebrow">DETALLE DEL EJERCICIO</p><h2 id="detail-heading">Ejercicio</h2><p id="detail-meta" class="muted"></p><div class="pattern-preview" id="pattern-preview"><h3>Recorrido</h3><svg viewBox="0 0 300 300" role="img" aria-label="Recorrido de puntos guardado"><polyline id="detail-pattern-line" points=""></polyline><g class="preview-dots"><circle cx="50" cy="50" r="9"></circle><circle cx="150" cy="50" r="9"></circle><circle cx="250" cy="50" r="9"></circle><circle cx="50" cy="150" r="9"></circle><circle cx="150" cy="150" r="9"></circle><circle cx="250" cy="150" r="9"></circle><circle cx="50" cy="250" r="9"></circle><circle cx="150" cy="250" r="9"></circle><circle cx="250" cy="250" r="9"></circle></g></svg><p id="pattern-status"></p></div><label class="field-label" for="detail-notes">Observaciones</label><textarea id="detail-notes" rows="4" maxlength="500"></textarea><div class="dialog-actions"><button class="button danger compact" id="delete-exercise" value="delete">Eliminar</button><button class="button primary" id="update-exercise" value="save">Guardar cambios</button></div></form></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
